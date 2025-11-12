@@ -1,0 +1,94 @@
+# ======================================
+# OS-specific
+# ======================================
+.DS_Store
+Thumbs.db
+
+# ======================================
+# Python cache / virtual env
+# ======================================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+.venv/
+env/
+venv/
+.env
+
+# ======================================
+# Jupyter Notebooks
+# ======================================
+.ipynb_checkpoints/
+
+# ======================================
+# Build / packaging
+# ======================================
+build/
+dist/
+*.egg-info/
+*.whl
+*.manifest
+*.spec
+
+# ======================================
+# Logs / temp / IDE
+# ======================================
+*.log
+*.tmp
+*.swp
+*.bak
+*.out
+*.err
+.vscode/
+.idea/
+
+# ======================================
+# Data / simulation outputs
+# ======================================
+data/
+outputs/
+results/
+*.dat
+*.lammpstrj
+*.h5
+*.xyz
+*.chk
+*.pt
+*.npz
+*.npy
+*.ckpt
+*.onnx
+
+# ======================================
+# Model / checkpoints
+# ======================================
+checkpoints/
+runs/
+wandb/
+tensorboard/
+logs/
+
+# ======================================
+# Machine-specific configs
+# ======================================
+*.pbs
+*.sbatch
+*.job
+*.qsub
+*.out
+*.err
+*.sh~
+*.bash_history
+
+# ======================================
+# Environment / secrets
+# ======================================
+.env
+*.pem
+*.key
+config.yaml
+config.json
