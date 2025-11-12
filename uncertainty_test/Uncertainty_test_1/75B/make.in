@@ -1,0 +1,66 @@
+units           real
+dimension       3
+processors      * * *
+boundary        p p p
+
+# read data
+atom_style      charge
+read_data       75B_300K.dat
+
+# potential
+include		pot.mod
+
+# outputs
+thermo          1000
+thermo_style	custom step temp pe press lx density
+
+# initial relax
+fix             1 all nvt temp 300 300 100
+minimize        1.0e-8 1.0e-8 10000 10000
+run             20000
+unfix           1
+
+fix             1 all npt temp 300 300 100 iso 40000 40000 1000
+run             20000
+unfix           1
+
+# mix
+velocity        all create 3000.0 5812775 dist gaussian
+fix             1 all npt temp 3000 3000 100 iso 20000 20000 1000
+run             100000
+unfix           1
+
+fix             1 all npt temp 3000 3000 100 iso 0 0 1000
+run             100000
+unfix           1
+
+write_restart   liquid.rest
+write_data      liquid_75B.dat
+
+# cooling
+fix             1 all npt temp 3000 300 100 iso 0 0 1000
+run             2700000
+unfix           1
+
+# relax
+fix             1 all npt temp 300 300 100 iso 0.0 0.0 1000
+run             100000
+unfix           1
+
+#to get average density
+fix             1 all npt temp 300 300 100 iso 0.0 0.0 1000
+run             100000
+unfix           1
+
+# statistical average
+dump            2 all custom 1000 md_75B.lammpstrj id type x y z
+fix             1 all nvt temp 300 300 100
+run             100000
+unfix           1
+undump		2
+
+# save glasses
+write_restart   NCBS300K.rest
+write_data      NCBS300K_75B.dat
+
+

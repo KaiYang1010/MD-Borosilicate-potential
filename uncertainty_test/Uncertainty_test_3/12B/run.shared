@@ -1,0 +1,15 @@
+#!/bin/csh -f
+#$ -cwd
+#$ -o out_12B.$JOB_ID
+#$ -j y
+#$ -pe shared 8
+#$ -l h_data=4G,h_rt=24:00:00,exclusive
+#$ -m bea
+
+source /u/local/Modules/default/init/modules.csh
+
+module load intel/18.0.4
+module load lammps/29Sep2021
+
+#mpirun -np 2 ~/lammps/lmp_shared -i moment1_30_ljcut.cycle>& out.$JOB_ID
+`which mpirun`  $LAMMPS_DIR/bin/lmp_mpi < make.in>& out_12B.$JOB_ID
